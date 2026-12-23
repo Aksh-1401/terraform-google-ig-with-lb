@@ -1,7 +1,7 @@
 variable "name" {
   description = "The name of the resource"
   type        = string
-  default     = "akshita"
+  default     = "kul"
 }
 variable "ssh_user" {
   description = "Linux SSH User"
@@ -25,14 +25,12 @@ variable "cpu_target" {
   type        = number
   default     = 0.50
 }
-
 variable "firewall" {
   default = {
     ssh  = "22",
     http = "80"
   }
 }
-
 variable "database_version" {
   default = "POSTGRES_16"
 }
@@ -64,12 +62,11 @@ variable "health_check_healthy_threshold" {
 variable "health_check_unhealthy_threshold" {
   default = 3
 }
-variable "region" {
-  default = "us-central1"
-}
-
-variable "ip_cidr_range" {
-  default = "10.10.10.0/24"
+variable "named_port" {
+  default = {
+    name = "http"
+    port = 80
+  }
 }
 variable "ig_template_tags" {
   default = [
@@ -81,7 +78,19 @@ variable "ig_template_tags" {
 variable "ig_template_disk_size" {
   default = 10
 }
+variable "region" {
+  default = "us-central1"
+}
+variable "ip_cidr_range" {
+  default = "10.10.10.0/24"
+}
 variable "network_id" {
+  default = null
+}
+variable "network_name" {
+  default = null
+}
+variable "subnetwork_selflink" {
   default = null
 }
 variable "required" {
@@ -90,17 +99,4 @@ variable "required" {
     subnetwork   = true
     loadbalancer = true
   }
-}
-variable "named_port" {
-  default = {
-    name = "http"
-    port = 80
-  }
-}
-variable "network_name" {
-  default = null
-}
-variable "subnetwork_selflink" {
-  type    = string
-  default = null
 }
