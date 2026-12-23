@@ -4,7 +4,7 @@ resource "google_compute_firewall" "allow_ssh" {
   network       = local.network
   direction     = "INGRESS"
   source_ranges = var.firewall_source_range
-  target_tags   = var.firewall_target_tags
+  target_tags   = var.firewall.target_tags
   allow {
     protocol = "tcp"
     ports = [

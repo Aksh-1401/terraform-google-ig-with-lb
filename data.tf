@@ -11,6 +11,7 @@ data "google_compute_subnetwork" "central1" {
     ], 0
   )
 }
+
 data "google_compute_zones" "available" {
   region = "us-central1"
   status = "UP"
